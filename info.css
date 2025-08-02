@@ -1,0 +1,245 @@
+/* Section Styling */
+.map-section {
+    padding: 50px 20px;
+    text-align: center;
+    /* background-color: #f9f9f9; */
+  }
+  
+  /* Section Heading */
+  .map-header h2 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #222;
+  }
+  
+  .map-header p {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: #555;
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+  
+  /* Grid Layout */
+  .flip-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Flip Card */
+  .flip-card {
+    perspective: 1000px;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+  }
+  
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 260px; /* Set a fixed consistent height */
+    transition: transform 0.8s ease;
+    transform-style: preserve-3d;
+  }
+  
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  
+  /* Front & Back Shared Styles */
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    cursor: pointer;
+    overflow: scroll;
+    overflow-x: hidden;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+
+
+
+  .flip-card-front,
+.flip-card-back {
+  overflow-x: hidden;
+  overflow-y: hidden; /* Hide by default */
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+  transition: overflow 0.3s ease;
+}
+
+/* Show scrollbar only on hover */
+.flip-card-back {
+  overflow-y: auto;
+}
+
+/* Chrome/Safari/WebKit Browsers */
+.flip-card-front::-webkit-scrollbar,
+.flip-card-back::-webkit-scrollbar {
+  width: 6px;
+}
+
+.flip-card-front::-webkit-scrollbar-track,
+.flip-card-back::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.flip-card-front::-webkit-scrollbar-thumb,
+.flip-card-back::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+
+  
+  
+  /* Flip Card Front */
+  .flip-card-front {
+    border: 0.5px solid #dedcdc;
+    position: relative;
+  }
+  
+  .flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75);
+  }
+  
+  /* Overlay Country Name */
+  .country-name {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    margin: 0;
+    padding: 8px 16px;
+    font-size: 2rem;
+    font-weight: 700;
+    font-style: italic;
+    color: rgb(0, 0, 0);
+    border-radius: 8px;
+    z-index: 2;
+  }
+  
+  /* Flip Card Back */
+  .flip-card-back {
+    background: #ffffff;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+    /* border: 1px solid rgb(235, 232, 232); */
+    color: #000;
+    transform: rotateY(180deg);
+    padding: 20px;
+    text-align: left;
+  }
+  
+  .flip-card-back h3 {
+    margin: 1rem;
+    margin-bottom: 12px;
+    font-size: 2rem;
+    color: #b051b8fd;
+    font-weight: bold;
+  }
+  
+  .flip-card-back ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .flip-card-back ul li {
+    font-size: 1.4rem;
+    margin: 1rem;
+  }
+  
+  /* Add Arrow Before Each Link */
+  .flip-card-back ul li span {
+    /* content: "›"; */
+    font-weight: 900;
+    color: #000;
+    font-size: 1.6rem;
+    margin-right: 0.6rem;
+    text-decoration: none;
+    position: relative;
+    bottom: 0.5px;
+  }
+  
+  .flip-card-back ul li a {
+    color: #000;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .flip-card-back ul li a:hover {
+    text-decoration: underline;
+    color: #4a4a4a;
+  }
+  
+  /* Responsive Adjustments */
+  @media (min-width: 1024px) {
+    .flip-map {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  
+    .map-header h2 {
+      font-size: 3.4rem;
+    }
+  
+    .map-header p {
+      font-size: 2rem;
+      margin-top: 2rem;
+      margin-bottom: 5rem;
+    }
+    .flip-card-back ul li a {
+      font-weight: 500;
+      font-size: 1.6rem;
+    }
+  }
+  
+/* Auto Flip Animation with 3s pause */
+@keyframes autoFlip {
+    0% {
+      transform: rotateY(0deg);
+    }
+    25% {
+      transform: rotateY(180deg);
+    }
+    50% {
+      transform: rotateY(180deg);
+    }
+    75% {
+      transform: rotateY(0deg);
+    }
+    100% {
+      transform: rotateY(0deg);
+    }
+  }
+  /* Pause the animation on hover */
+.flip-card.loop:hover .flip-card-inner {
+    transform: rotateY(180deg);
+    animation-play-state: paused;
+
+
+  }
+
+  
+  /* Apply animation only to the first card with class .loop */
+  /* .flip-card.loop .flip-card-inner {
+    animation: autoFlip 10s 5s ease-in-out infinite;
+  }
+   */
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+

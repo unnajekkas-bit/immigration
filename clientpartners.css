@@ -1,0 +1,90 @@
+/* Section Background & Layout */
+.partners-section {
+    background: linear-gradient(135deg, #f2f6fc, #e0f7fa);
+    padding: 5rem 2rem;
+    text-align: center;
+    margin-top: 6rem;
+  }
+  
+  /* Header Title */
+  .partners-header h2 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: #1c3d5a;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  
+  /* Grid Container */
+  .carousel-track {
+    display: grid;
+    gap: 4rem;
+    grid-template-columns: repeat(1, 1fr);
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  /* Card Styles */
+  .partner-card {
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 2rem 1.5rem;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+  }
+  
+  .partner-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Image Styling */
+  .partner-card img {
+    width: 100%;
+    max-width: 200px;
+    /* object-fit: contain; */
+    margin-bottom: 1.2rem;
+    transition: transform 0.3s ease;
+    display: inline-block;
+  }
+  
+  .partner-card:hover img {
+    transform: scale(1.2);
+  }
+  
+  /* Text Styling */
+  .partner-card p {
+    font-size: 1.8rem;
+    color: #333;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  /* Breakpoints for columns */
+  @media (min-width: 768px) {
+    .carousel-track {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .partner-card p {
+      font-size: 1.8rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .carousel-track {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .partner-card p {
+        font-size: 2rem;
+      }
+  }
+  
+  

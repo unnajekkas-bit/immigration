@@ -1,0 +1,173 @@
+/* .services {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+} */
+
+.services {
+    padding: 2rem;
+    background-color: #dedede;
+    /* box-shadow: 0 1rem 2rem rgba(0,0,0,0.3); */
+
+}
+
+.service_container {
+    max-width: 500px;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+ 
+.container-ser {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+}
+
+.servive_img img {
+    width: 100%;
+    max-width: 500px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+
+.services h1 {
+    text-align: center;
+    color: #002147; /* Oxford Blue */
+    margin: 2rem 0;
+    font-size: 2.4rem;
+}
+
+.accordion-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    text-align: left;
+    padding: 1rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: #002147;
+    transition: background 0.3s;
+}
+
+.accordion-btn:hover {
+    background-color: #e6ecf0;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.3s ease;
+    background-color: #fafbfc;
+    padding: 0 1rem;
+}
+
+.accordion-content p {
+    font-size: 1.6rem;
+    margin: 0.6rem 0;
+    color: #201e1e;
+}
+
+.service {
+    border-bottom: 1px solid #ccc;
+    padding: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.icon {
+    font-size: 2rem;
+    color: #d4af37;
+    margin-right: 10px;
+    transition: transform 0.3s;
+}
+
+.accordion-btn.active .icon {
+    transform: rotate(180deg);
+}
+
+.accordion-btn.active .icon::before {
+    content: "";
+}
+
+/* Responsive */
+@media (min-width: 1024px) {
+    .container-ser {
+        flex-direction: row;
+        align-items: center;
+        margin-top: 4rem;
+        gap: 8rem;
+    }
+    .service_container {
+        max-width: 800px;
+        flex: 1;
+        margin-top: 1rem;
+    }
+
+    .servive_img img {
+
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+
+.services h1 {
+    font-size: 3.6rem;
+}
+
+.accordion-btn {
+   font-size: 2rem;
+}
+
+.accordion-btn:hover {
+    background-color: #e6ecf0;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.3s ease;
+    background-color: #fafbfc;
+    padding: 0 1rem;
+}
+
+.accordion-content p {
+    font-size: 2rem;
+    margin: -0.6rem 0;
+    color: #201e1e;
+    line-height: 1.6;
+}
+
+.services {
+    padding: 5rem;
+    padding-bottom: 8rem;
+}
+
+.service_container{
+    margin-top: 1.8rem;
+}
+
+.service {
+    border-bottom: 1px solid #ccc;
+    padding: 0.4rem;
+    margin-bottom: 2rem;
+}
+
+.icon {
+    font-size: 2.6rem;
+    transition: transform 0.3s;
+}
+}
+
